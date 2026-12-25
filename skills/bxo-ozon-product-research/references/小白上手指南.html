@@ -76,7 +76,7 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
   <div class="chips">
     <span class="chip">适用：雨衣 / 鞋套 / 手套</span>
     <span class="chip">配套 Skill：bxo-ozon-product-research</span>
-    <span class="chip">2026-12-25 版</span>
+    <span class="chip">2026-12-25 修订版</span>
   </div>
 </header>
 
@@ -87,7 +87,8 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <h2>一、先看全流程</h2>
 <div class="flow">
   <div class="step"><span class="n">0</span><b>采集产品资料</b><p>AI 开天猫页 + ERP 页采集，交你一次性确认</p></div>
-  <div class="step"><span class="n">1</span><b>第一波搜索词</b><p>AI 出 5–10 个词，停等你确认</p></div>
+  <div class="step"><span class="n">0.5</span><b>查标题能不能改</b><p>只用公开页面判断，不要求卖家后台</p></div>
+  <div class="step"><span class="n">1</span><b>第一波搜索词</b><p>按命名机制选词源，出 5–10 个词等你确认</p></div>
   <div class="step"><span class="n">2</span><b>搜索 + 看同款</b><p>AI 截图框选，人工看图拍板</p></div>
   <div class="step"><span class="n">3</span><b>精准词验证</b><p>统计命中率；拿不准的词人工复看</p></div>
   <div class="step"><span class="n">4</span><b>批量采竞品</b><p>精准词翻页抓；读毛子 ERP 字段</p></div>
@@ -101,6 +102,11 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
   不同款的高筒雨鞋套，标题可能一模一样，价格可能相近也可能差很远，标签也可能完全一致；最终只能靠外观图判断。标题、价格、评价、标签只在“已确认同款”之后当辅助信息录入。
 </div>
 
+<div class="callout warn">
+  <b class="t">标题被系统锁死，不代表词表没用。</b>
+  Ozon 服装鞋类等类目，商品名可能由系统按“类型 + 品牌 + 数量”自动生成，卖家改不了。这时词表不拿去写标题，改用于：选类目、验同款、投广告。
+</div>
+
 <h2>二、分步操作</h2>
 
 <div class="stepbox">
@@ -108,8 +114,8 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
   <div class="body">
     <p><span class="tag ai">AI</span>先读 computer-operator skill，用 Ego Lite 打开两个页面：</p>
     <ol>
-      <li><b>天猫商品页</b>：取实拍/主图（正面、侧面、鞋底、筒高）、材质、尺码、筒高、颜色、用途场景、包装信息；</li>
-      <li><b>货源 ERP 页面</b>：取采购价（含包装）、装袋克重、包装尺寸、货号/供应商。</li>
+      <li><b>天猫商品页</b>：取实拍/主图（正面、侧面、鞋底、筒高）、材质、尺码、筒高、颜色、用途场景；</li>
+      <li><b>货源 ERP 页面</b>：取采购价（含包装）、装袋克重、货号/供应商。</li>
     </ol>
     <p><span class="tag both">人机</span>AI 把两页截图和字段整理成一张“产品信息卡”，一次性发给你确认。你只核对、补缺；确认后才进下一步。</p>
     <p class="small">页面打不开、要登录/验证码、字段缺失：AI 截图说明，把缺失项集中列一次，不逐项追问；没有链接时再一次性向你要链接或实拍图。采购价、克重是客观数据，不是“经营决策”。</p>
@@ -117,21 +123,54 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 </div>
 
 <div class="stepbox">
+  <div class="head"><div class="no">0.5</div><h3>先看标题能不能改（只用公开页面）</h3></div>
+  <div class="body">
+    <p><span class="tag ai">AI</span>不用卖家后台也能判断，查这四样：</p>
+    <ol>
+      <li>Ozon 官方命名规则：这个类目是否属于“系统自动生成名称”；</li>
+      <li>类目路径是否在 <code>Обувь</code>（鞋）/ <code>Одежда</code>（服装）这类服装鞋类路径下；</li>
+      <li>在 Ozon 搜这个类型词，看不同卖家的标题是不是同一个模板（如「Чехлы-дождевики на обувь + 数量」）；</li>
+      <li>看商品详情里的 <code>Тип</code> 字段，是否正好等于标题里的类型词。</li>
+    </ol>
+    <p>公开证据中了 2 条以上 → 记为 <b>“标题基本不能改（公开证据推断）”</b>，后面按标题锁死处理；否则记为“标题可写或未确认”。</p>
+    <p class="small">有卖家后台的人可以再看一眼商品编辑页：标题栏灰色、提示自动生成，就能确认“标题锁死”；没有后台不用管，不影响往下走。</p>
+  </div>
+</div>
+
+<div class="stepbox">
   <div class="head"><div class="no">1</div><h3>让 AI 推荐第一波搜索词</h3></div>
   <div class="body">
-    <p><span class="tag ai">AI</span>在还没有任何同款链接时，先做出第一批种子词，来源有三个：</p>
+    <p><span class="tag ai">AI</span>先看 0.5 的结论：</p>
+    <ul>
+      <li><b>标题锁死：</b>不要从竞品标题里抄词。标题只是系统模板，抄不出有效词；标题只用来确认类目和类型。</li>
+      <li><b>标题可写：</b>可以再加上“从标题里提取高频名词”。</li>
+    </ul>
+    <p><span class="tag ai">AI</span>默认从公开页面找 5–10 个种子词：</p>
     <ol>
-      <li>用你给的实拍图，在 Ozon 搜索框点相机图标做图搜，看相似商品的标题；</li>
-      <li>在 Ozon 搜索框输入大词看下拉联想：<code>бахилы</code>（套鞋）、<code>чехлы-дождевики</code>（防雨鞋套）、<code>дождевик на обувь</code>（鞋用雨衣）、<code>мотобахилы</code>（摩托套鞋）、<code>мотоботы</code>（摩托靴套）；</li>
-      <li>把标题和联想词里的高频名词提取出来，组合成 5–10 个种子词。</li>
+      <li>用实拍图在 Ozon 搜索框点相机图标做图搜，看相似商品卡片；</li>
+      <li>搜索框输入大词看下拉联想：<code>бахилы</code>（套鞋）、<code>чехлы-дождевики</code>（防雨鞋套）、<code>дождевик на обувь</code>（鞋用雨衣）、<code>мотобахилы</code>（摩托套鞋）、<code>мотоботы</code>（摩托靴套）；</li>
+      <li>类目页的 подборки（集合页名）；</li>
+      <li>竞品的“Похожие”（相似商品）和关联推荐位；</li>
+      <li>类目属性筛选项里的常用词（材质、季节、用途等）。</li>
     </ol>
-    <p><span class="tag ai">AI</span>交一张表：</p>
+    <p class="small">可选：有卖家后台的人，可以用「Аналитика поисковых запросов」里的搜索查询词；没有就跳过。</p>
+    <p class="small"><b>词的类型：</b>行业大词＝“鞋套”这种统称；细分赛道词＝“高筒雨鞋套”这种再切一刀；属性词＝“加厚、防滑、冬季”；泛词＝容易跑偏的词。</p>
+    <p><span class="tag ai">AI</span>交一张表，每个词标清“这个词拿来干什么”：</p>
     <table>
-      <tr><th>俄语词</th><th>中文意思</th><th>来源</th><th>类型</th><th>建议</th></tr>
-      <tr><td>мотобахилы</td><td>摩托套鞋</td><td>搜索框联想</td><td>主词</td><td>优先搜</td></tr>
-      <tr><td>чехлы-дождевики для обуви высокие</td><td>高筒鞋用防雨鞋套</td><td>直译组合</td><td>长词</td><td>先验证，可能太窄</td></tr>
-      <tr><td>бахилы</td><td>套鞋</td><td>品类大词</td><td>只当词根</td><td>单搜会被带到医用手套</td></tr>
+      <tr><th>俄语词</th><th>中文意思</th><th>来源</th><th>词的类型</th><th>这个词拿来干什么</th><th>建议</th></tr>
+      <tr><td>мотобахилы</td><td>摩托套鞋</td><td>搜索框联想</td><td>细分赛道词</td><td>细分词，搜出来同款多；标题写不上，能拿去投广告</td><td>优先搜</td></tr>
+      <tr><td>чехлы-дождевики на обувь</td><td>鞋用防雨鞋套</td><td>类目 / 集合页</td><td>行业大词</td><td>搜了能进对的大类（不保证同款）</td><td>用来进类目、确认赛道</td></tr>
+      <tr><td>бахилы</td><td>套鞋</td><td>品类大词</td><td>泛词</td><td>先记着，暂时不用</td><td>单搜会被带到医用手套</td></tr>
     </table>
+    <div class="callout">
+      <b class="t">“这个词拿来干什么”四个标签，说人话：</b>
+      <ul>
+        <li><b>搜了能进对的大类（不保证同款）</b>：比如搜“鞋套”能进鞋套类目，但里面不一定都是高筒款。</li>
+        <li><b>细分词，搜出来同款多</b>：比如搜“高筒雨鞋套”“摩托鞋套”，首屏很多跟你卖的一样的。</li>
+        <li><b>标题写不上，能拿去投广告</b>：买家会搜、也有需求，但标题改不了，就放进广告词里买它。</li>
+        <li><b>先记着，暂时不用</b>：太泛、容易被带偏、同款又少，只留着知道买家会这么叫。</li>
+      </ul>
+    </div>
     <div class="pause">
       <b>必须停下：</b>AI 出完表就停，等你看。你可以慢慢看、慢慢改，不需要跟 AI 抢速度。你确认、删改、补充之后，才进入下一步搜索。
     </div>
@@ -154,12 +193,14 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <div class="stepbox">
   <div class="head"><div class="no">3</div><h3>验证哪些词真能带来同款</h3></div>
   <div class="body">
-    <p><span class="tag ai">AI</span>对每个词统计前 60 张卡：同款命中数、命中率、有评同款数、是否被平台带到别的类目。</p>
+    <p><span class="tag ai">AI</span>对每个词统计前 60 张卡：同款命中数、命中率、有评同款数、是否被平台带到别的类目、能不能稳定进目标类目页/集合页。</p>
     <table>
-      <tr><th>命中率</th><th>默认结论</th></tr>
-      <tr><td>≥ 50%</td><td>主词候选</td></tr>
-      <tr><td>20%–49%</td><td>修饰词 / 场景词</td></tr>
-      <tr><td>&lt; 20%</td><td>只进标签，或弃用</td></tr>
+      <tr><th>测试结果</th><th>默认结论</th></tr>
+      <tr><td>同款命中率 ≥ 50%</td><td>细分词，搜出来同款多</td></tr>
+      <tr><td>20%–49%</td><td>可作场景词 / 广告词</td></tr>
+      <tr><td>&lt; 20%</td><td>先记着，暂时不用，或弃用</td></tr>
+      <tr><td>能稳定进目标类目页/集合页</td><td>搜了能进对的大类（不保证同款）</td></tr>
+      <tr><td>有搜索价值，但标题用不上</td><td>标题写不上，能拿去投广告</td></tr>
     </table>
     <p><span class="tag human">人工</span><b>只复看“拿不准的词”</b>：命中率卡在 20%–35% 的词，以及 AI 标了“拿不准”的图。命中率 80% 或 5% 这种一眼能定的，不用重看 60 张图。</p>
     <div class="callout">
@@ -197,6 +238,14 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
       <tr><td>重量</td><td>≤500g 同赛道；&gt;500g 单列</td></tr>
       <tr><td>评价/评分</td><td>只做竞争分层，不判同款：头部=评价≥500 或月销≥300；腰部=评价 20–499 且月销 30–299；新链接=上架≤60 天、月销≥30、评价&lt;20；评分&lt;4.5 且月销≥30 标“有需求但有痛点”</td></tr>
     </table>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">5.5</div><h3>上架差异化边界（按 0.5 结论）</h3></div>
+  <div class="body">
+    <p><b>标题锁死：</b>明确写“标题不可做差异化”；差异化只能落在属性（<code>Тип</code>、<code>Материал</code>、<code>Цвет</code>、<code>Размер обуви</code>、<code>Сезон</code>、<code>Назначение</code>）、主图/视频、价格、评价、广告词。竞品采集时顺带记录高频属性组合，输出“属性优先表”（选填）。</p>
+    <p><b>标题可写：</b>可把高价值词用于标题和属性，但仍以属性、主图/视频、价格、评价为主。</p>
   </div>
 </div>
 
@@ -250,13 +299,14 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 </div>
 
 <div class="stepbox">
-  <div class="head"><div class="no">8</div><h3>拿到四样输出</h3></div>
+  <div class="head"><div class="no">8</div><h3>拿到这五样输出</h3></div>
   <div class="body">
     <ol>
-      <li><b>关键词表</b>：词、中文、类型、命中率、有评同款数、结论；</li>
+      <li><b>关键词表</b>：词、中文、来源、词的类型、这个词拿来干什么、命中率、有评同款数、结论；</li>
       <li><b>竞品池</b>：SKU、链接、价格、月销、广告占比、跟卖最低/最高、上架时间、退货率、重量、发货模式、分层；</li>
       <li><b>进场判断</b>：进 / 观望 / 不进 + 三条尺的数字；</li>
-      <li><b>定价表</b>：前期价、长期价、推荐广告占比、10% 广告下利润、保本价、空间倍数，每项带算式。</li>
+      <li><b>定价表</b>：前期价、长期价、推荐广告占比、10% 广告下利润、保本价、空间倍数，每项带算式；</li>
+      <li><b>命名机制与差异化边界</b>：结论 + 证据；标题锁死时列出可写属性。</li>
     </ol>
   </div>
 </div>
@@ -265,7 +315,8 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <table>
   <tr><th>环节</th><th>谁做</th><th>为什么</th></tr>
   <tr><td>采集产品资料（天猫页 + ERP 页）</td><td>AI 采集 → 人工一次性确认</td><td>能直接读页面就不让人抄；缺的字段集中补一次</td></tr>
-  <tr><td>推荐第一波搜索词</td><td>AI 出稿 → 人工确认</td><td>AI 能快速列词，但需要你确认方向没跑偏；必须停下等你</td></tr>
+  <tr><td>判断标题能不能改</td><td>AI 查公开页面</td><td>看官方规则、类目路径、卖家标题模板、Тип 字段；不要求卖家后台</td></tr>
+  <tr><td>推荐第一波搜索词</td><td>AI 出稿 → 人工确认</td><td>按命名机制选词源，并标清每个词的用途；必须停下等你</td></tr>
   <tr><td>搜索截图、框近似款</td><td>AI</td><td>批量看图、标注更快</td></tr>
   <tr><td>确认外观同款</td><td>人工终审</td><td>同款只能看图片，AI 会看错</td></tr>
   <tr><td>统计命中率</td><td>AI</td><td>重复计数交给机器</td></tr>
@@ -278,6 +329,7 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <pre class="prompt">按 bxo-ozon-product-research 这个 skill，帮我做一轮 Ozon 选品调研。
 产品：高筒雨鞋套；天猫链接：<填这里>；货源 ERP 链接：<填这里>
 先在 Ego Lite 打开天猫页和 ERP 页，把产品资料采成一张信息卡发我确认，再往下做。
+先用公开页面判断这个类目的标题能不能改；标题锁死就不要拿竞品标题凑词，词表每个词标清用途。
 第一波搜索词出表后停下来等我确认，不要直接往下搜。
 同款只认图片，AI 先截图框近似款，我再复核。
 竞品数据用 Ego Lite 里的毛子 ERP 插件读；如果插件异常，把浏览器交还给我。
