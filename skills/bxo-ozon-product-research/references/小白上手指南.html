@@ -72,11 +72,11 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <header class="hero">
   <p class="kicker">OZON 选品调研 · 人机协同</p>
   <h1>小白上手指南</h1>
-  <p>从一张产品实拍图开始，走到“找词 → 找同款 → 建对标池 → 判能不能进 → 定前期和长期价格”。每一步写清：AI 做什么、你做什么、什么时候必须停下来。</p>
+  <p>从一条天猫链接和一个货源 ERP 页面开始，走到“找词 → 找同款 → 建对标池 → 判能不能进 → 定前期和长期价格”。每一步写清：AI 做什么、你做什么、什么时候必须停下来。</p>
   <div class="chips">
     <span class="chip">适用：雨衣 / 鞋套 / 手套</span>
     <span class="chip">配套 Skill：bxo-ozon-product-research</span>
-    <span class="chip">2026-12-24 版</span>
+    <span class="chip">2026-12-25 版</span>
   </div>
 </header>
 
@@ -86,7 +86,7 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 
 <h2>一、先看全流程</h2>
 <div class="flow">
-  <div class="step"><span class="n">0</span><b>给产品资料</b><p>实拍图、规格、克重、采购价</p></div>
+  <div class="step"><span class="n">0</span><b>采集产品资料</b><p>AI 开天猫页 + ERP 页采集，交你一次性确认</p></div>
   <div class="step"><span class="n">1</span><b>第一波搜索词</b><p>AI 出 5–10 个词，停等你确认</p></div>
   <div class="step"><span class="n">2</span><b>搜索 + 看同款</b><p>AI 截图框选，人工看图拍板</p></div>
   <div class="step"><span class="n">3</span><b>精准词验证</b><p>统计命中率；拿不准的词人工复看</p></div>
@@ -104,17 +104,15 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <h2>二、分步操作</h2>
 
 <div class="stepbox">
-  <div class="head"><div class="no">0</div><h3>准备产品资料</h3></div>
+  <div class="head"><div class="no">0</div><h3>采集产品资料，交你确认</h3></div>
   <div class="body">
-    <p><span class="tag human">人工</span>把下面这些发给 AI（或自己记下来）：</p>
-    <ul class="checklist">
-      <li>实拍图：正面、侧面、鞋底、筒高（最好有上身/上脚参照）</li>
-      <li>规格：材质、尺码、筒高、颜色</li>
-      <li>装袋克重（不是净重）</li>
-      <li>采购价（已含包装）、包装尺寸</li>
-      <li>用途场景：骑行、钓鱼、徒步、日常通勤等</li>
-    </ul>
-    <p class="small">采购价、克重是客观数据；它们不是“经营决策”，只是后面算账的输入。</p>
+    <p><span class="tag ai">AI</span>先读 computer-operator skill，用 Ego Lite 打开两个页面：</p>
+    <ol>
+      <li><b>天猫商品页</b>：取实拍/主图（正面、侧面、鞋底、筒高）、材质、尺码、筒高、颜色、用途场景、包装信息；</li>
+      <li><b>货源 ERP 页面</b>：取采购价（含包装）、装袋克重、包装尺寸、货号/供应商。</li>
+    </ol>
+    <p><span class="tag both">人机</span>AI 把两页截图和字段整理成一张“产品信息卡”，一次性发给你确认。你只核对、补缺；确认后才进下一步。</p>
+    <p class="small">页面打不开、要登录/验证码、字段缺失：AI 截图说明，把缺失项集中列一次，不逐项追问；没有链接时再一次性向你要链接或实拍图。采购价、克重是客观数据，不是“经营决策”。</p>
   </div>
 </div>
 
@@ -266,7 +264,7 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 <h2>三、人机分工速查</h2>
 <table>
   <tr><th>环节</th><th>谁做</th><th>为什么</th></tr>
-  <tr><td>给实拍图、规格、采购价、克重</td><td>人工</td><td>实物和成本只有你有</td></tr>
+  <tr><td>采集产品资料（天猫页 + ERP 页）</td><td>AI 采集 → 人工一次性确认</td><td>能直接读页面就不让人抄；缺的字段集中补一次</td></tr>
   <tr><td>推荐第一波搜索词</td><td>AI 出稿 → 人工确认</td><td>AI 能快速列词，但需要你确认方向没跑偏；必须停下等你</td></tr>
   <tr><td>搜索截图、框近似款</td><td>AI</td><td>批量看图、标注更快</td></tr>
   <tr><td>确认外观同款</td><td>人工终审</td><td>同款只能看图片，AI 会看错</td></tr>
@@ -278,8 +276,9 @@ footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:
 
 <h2>四、开场话术（可复制给 AI）</h2>
 <pre class="prompt">按 bxo-ozon-product-research 这个 skill，帮我做一轮 Ozon 选品调研。
-产品：高筒雨鞋套（附实拍图、规格、克重、采购价）
-先做第一波搜索词，出表后停下来等我确认，不要直接往下搜。
+产品：高筒雨鞋套；天猫链接：<填这里>；货源 ERP 链接：<填这里>
+先在 Ego Lite 打开天猫页和 ERP 页，把产品资料采成一张信息卡发我确认，再往下做。
+第一波搜索词出表后停下来等我确认，不要直接往下搜。
 同款只认图片，AI 先截图框近似款，我再复核。
 竞品数据用 Ego Lite 里的毛子 ERP 插件读；如果插件异常，把浏览器交还给我。
 最后输出：关键词表、竞品池、进场判断、前期/长期价格与广告建议，全部带计算过程。</pre>
