@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ozon 选品调研 · 小白上手指南（人机协同版）</title>
+<style>
+:root{
+  --ink:#14213d;--sub:#5b6478;--line:#e3e8f0;--bg:#f5f7fb;
+  --accent:#005bff;--accent-soft:#e8f0ff;--warn:#c2410c;--warn-soft:#fff3e8;
+  --ok:#0f7b3f;--ok-soft:#e7f6ee;--ai:#6d28d9;--ai-soft:#f1ebff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:15.5px}
+.wrap{max-width:960px;margin:0 auto;padding:26px 18px 80px}
+header.hero{background:linear-gradient(135deg,#0b3fa8 0%,#005bff 55%,#4b8cff 100%);color:#fff;border-radius:18px;padding:30px 30px 26px;margin-bottom:20px}
+header.hero .kicker{font-size:13px;letter-spacing:.08em;opacity:.86;margin:0 0 8px}
+header.hero h1{margin:0 0 10px;font-size:28px;line-height:1.3}
+header.hero p{margin:0;font-size:15px;opacity:.95}
+header.hero .chips{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.34);padding:3px 10px;border-radius:999px;font-size:12.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 2px rgba(20,33,61,.04)}
+h2{font-size:20px;margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:inline-block}
+h3{font-size:16.5px;margin:22px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.small{font-size:13.5px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;vertical-align:1px;margin-right:6px}
+.tag.ai{background:var(--ai-soft);color:var(--ai)}
+.tag.human{background:var(--warn-soft);color:var(--warn)}
+.tag.both{background:var(--ok-soft);color:var(--ok)}
+.callout{border-left:5px solid var(--accent);background:var(--accent-soft);padding:13px 16px;border-radius:0 10px 10px 0;margin:13px 0}
+.callout.warn{border-color:#f08c00;background:var(--warn-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout.stop{border-color:#dc2626;background:#fef2f2}
+.callout b.t{display:block;font-size:14.5px;margin-bottom:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:16px 0}
+.flow .step{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.flow .step .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;align-items:center;justify-content:center;margin-right:6px;font-weight:700}
+.flow .step b{font-size:14px}
+.flow .step p{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5}
+.stepbox{border:1px solid var(--line);border-radius:14px;background:#fff;margin:18px 0;overflow:hidden}
+.stepbox .head{display:flex;align-items:baseline;gap:10px;padding:14px 20px 0}
+.stepbox .head .no{font-size:30px;font-weight:800;color:var(--accent);line-height:1}
+.stepbox .head h3{margin:0;font-size:18px}
+.stepbox .body{padding:6px 20px 18px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:700}
+code{background:#eef2f7;border-radius:6px;padding:1px 5px;font-size:13px}
+.formula{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;margin:10px 0;line-height:1.9;font-size:14.5px}
+.formula b{color:#fcd34d}
+pre.prompt{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:14px;line-height:1.8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pill{display:inline-block;border-radius:7px;padding:1px 7px;font-size:12.5px;font-weight:700}
+.pill.red{background:#fee2e2;color:#b91c1c}
+.pill.green{background:#dcfce7;color:#166534}
+.pill.blue{background:#dbeafe;color:#1d4ed8}
+.pause{background:#fff7ed;border:1px dashed #fb923c;border-radius:12px;padding:12px 14px;margin:12px 0}
+.pause b{color:#c2410c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:26px;position:relative}
+.checklist li:before{content:"☐";position:absolute;left:0;top:0;color:var(--accent);font-size:16px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">OZON 选品调研 · 人机协同</p>
+  <h1>小白上手指南</h1>
+  <p>从一张产品实拍图开始，走到“找词 → 找同款 → 建对标池 → 判能不能进 → 定前期和长期价格”。每一步写清：AI 做什么、你做什么、什么时候必须停下来。</p>
+  <div class="chips">
+    <span class="chip">适用：雨衣 / 鞋套 / 手套</span>
+    <span class="chip">配套 Skill：bxo-ozon-product-research</span>
+    <span class="chip">2026-12-24 版</span>
+  </div>
+</header>
+
+<div class="card">
+  <b>这张指南怎么用：</b>你可以自己按步骤操作，也可以把第 0 步的开场话术发给 AI，让它按同一流程跑。带 <span class="tag ai">AI</span> 的环节由 AI 做；带 <span class="tag human">人工</span> 的环节必须你来看、来拍板；带 <span class="tag both">人机</span> 的是 AI 先做、你复核。
+</div>
+
+<h2>一、先看全流程</h2>
+<div class="flow">
+  <div class="step"><span class="n">0</span><b>给产品资料</b><p>实拍图、规格、克重、采购价</p></div>
+  <div class="step"><span class="n">1</span><b>第一波搜索词</b><p>AI 出 5–10 个词，停等你确认</p></div>
+  <div class="step"><span class="n">2</span><b>搜索 + 看同款</b><p>AI 截图框选，人工看图拍板</p></div>
+  <div class="step"><span class="n">3</span><b>精准词验证</b><p>统计命中率；拿不准的词人工复看</p></div>
+  <div class="step"><span class="n">4</span><b>批量采竞品</b><p>精准词翻页抓；读毛子 ERP 字段</p></div>
+  <div class="step"><span class="n">5</span><b>筛对标池</b><p>按销量、广告占比、上架时间等筛选</p></div>
+  <div class="step"><span class="n">6</span><b>判能不能进</b><p>三条尺 + 算式</p></div>
+  <div class="step"><span class="n">7</span><b>两阶段定价</b><p>前期冲量不亏；长期同价要赚</p></div>
+</div>
+
+<div class="callout">
+  <b class="t">全程只认一条铁律：同款看图片，不看标题。</b>
+  不同款的高筒雨鞋套，标题可能一模一样，价格可能相近也可能差很远，标签也可能完全一致；最终只能靠外观图判断。标题、价格、评价、标签只在“已确认同款”之后当辅助信息录入。
+</div>
+
+<h2>二、分步操作</h2>
+
+<div class="stepbox">
+  <div class="head"><div class="no">0</div><h3>准备产品资料</h3></div>
+  <div class="body">
+    <p><span class="tag human">人工</span>把下面这些发给 AI（或自己记下来）：</p>
+    <ul class="checklist">
+      <li>实拍图：正面、侧面、鞋底、筒高（最好有上身/上脚参照）</li>
+      <li>规格：材质、尺码、筒高、颜色</li>
+      <li>装袋克重（不是净重）</li>
+      <li>采购价（已含包装）、包装尺寸</li>
+      <li>用途场景：骑行、钓鱼、徒步、日常通勤等</li>
+    </ul>
+    <p class="small">采购价、克重是客观数据；它们不是“经营决策”，只是后面算账的输入。</p>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">1</div><h3>让 AI 推荐第一波搜索词</h3></div>
+  <div class="body">
+    <p><span class="tag ai">AI</span>在还没有任何同款链接时，先做出第一批种子词，来源有三个：</p>
+    <ol>
+      <li>用你给的实拍图，在 Ozon 搜索框点相机图标做图搜，看相似商品的标题；</li>
+      <li>在 Ozon 搜索框输入大词看下拉联想：<code>бахилы</code>（套鞋）、<code>чехлы-дождевики</code>（防雨鞋套）、<code>дождевик на обувь</code>（鞋用雨衣）、<code>мотобахилы</code>（摩托套鞋）、<code>мотоботы</code>（摩托靴套）；</li>
+      <li>把标题和联想词里的高频名词提取出来，组合成 5–10 个种子词。</li>
+    </ol>
+    <p><span class="tag ai">AI</span>交一张表：</p>
+    <table>
+      <tr><th>俄语词</th><th>中文意思</th><th>来源</th><th>类型</th><th>建议</th></tr>
+      <tr><td>мотобахилы</td><td>摩托套鞋</td><td>搜索框联想</td><td>主词</td><td>优先搜</td></tr>
+      <tr><td>чехлы-дождевики для обуви высокие</td><td>高筒鞋用防雨鞋套</td><td>直译组合</td><td>长词</td><td>先验证，可能太窄</td></tr>
+      <tr><td>бахилы</td><td>套鞋</td><td>品类大词</td><td>只当词根</td><td>单搜会被带到医用手套</td></tr>
+    </table>
+    <div class="pause">
+      <b>必须停下：</b>AI 出完表就停，等你看。你可以慢慢看、慢慢改，不需要跟 AI 抢速度。你确认、删改、补充之后，才进入下一步搜索。
+    </div>
+    <p class="small">你要看什么：词有没有跑偏？中文意思对不对？有没有把“高筒/雨用/男款”这些限制词带进去？有没有明显会被平台带到别的类目的词？</p>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">2</div><h3>逐词搜索，确认外观同款</h3></div>
+  <div class="body">
+    <p><span class="tag ai">AI</span>用确认后的种子词逐个搜，每个词截前 60 张商品卡，在图上框三档：</p>
+    <p><span class="pill green">同款</span> 外观一致或高度相似　<span class="pill blue">近似</span> 像但拿不准　<span class="pill red">不像</span> 明显不是</p>
+    <div class="pause">
+      <b>必须停下：</b>AI 把标注截图和候选清单交给你，你逐张看图复核。AI 标“拿不准”的，一定由你定；AI 标错的，你直接改判。
+    </div>
+    <p class="small">常见错误：不要因为标题相同、价格接近、标签一样就判同款；两款都叫“高筒雨鞋套”，颜色、筒高、鞋底、拉链位置都可能完全不同。</p>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">3</div><h3>验证哪些词真能带来同款</h3></div>
+  <div class="body">
+    <p><span class="tag ai">AI</span>对每个词统计前 60 张卡：同款命中数、命中率、有评同款数、是否被平台带到别的类目。</p>
+    <table>
+      <tr><th>命中率</th><th>默认结论</th></tr>
+      <tr><td>≥ 50%</td><td>主词候选</td></tr>
+      <tr><td>20%–49%</td><td>修饰词 / 场景词</td></tr>
+      <tr><td>&lt; 20%</td><td>只进标签，或弃用</td></tr>
+    </table>
+    <p><span class="tag human">人工</span><b>只复看“拿不准的词”</b>：命中率卡在 20%–35% 的词，以及 AI 标了“拿不准”的图。命中率 80% 或 5% 这种一眼能定的，不用重看 60 张图。</p>
+    <div class="callout">
+      <b class="t">“拿不准的词”是什么意思？</b>
+      就是卡在“能用 / 不能用”分界线附近的词。比如一个词 60 张卡里 AI 数出 17 张同款（28%），但其中有 5 张它也不确定——这种就值得你亲自看一眼。它不是让你把每个词都从头复核。
+    </div>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">4</div><h3>批量抓竞品，读毛子 ERP 字段</h3></div>
+  <div class="body">
+    <p><span class="tag ai">AI</span>用确认后的精准词在 Ego Lite 里翻页抓取、按 SKU 去重；毛子 ERP 插件卡片上这些字段直接读：</p>
+    <p class="small">月销量、月销售额、广告费占比、上架时间、跟卖最低价、跟卖最高价、退货取消率、重量、发货模式、评价数、评分、SKU、品牌。</p>
+    <div class="callout warn">
+      <b class="t">插件异常就交还给你</b>
+      插件空白、登录过期、验证码、页面崩、数据明显不对（比如评价几百但月销 0），AI 立刻停手，截图告诉你哪一页，把浏览器交还你。你修好登录/插件/验证后说一声，AI 再继续，不反复重试。
+    </div>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">5</div><h3>筛出对标池</h3></div>
+  <div class="body">
+    <p>下面是默认筛选标准，阈值可以按实际情况改。</p>
+    <table>
+      <tr><th>字段</th><th>规则</th></tr>
+      <tr><td>外观</td><td>人工确认同款，第一道门</td></tr>
+      <tr><td>月销量</td><td>≥30 单进核心；10–29 单观察；<b>&lt;10 单但上架 ≤14 天、已有实单 → 进“新链接观察池”</b>；其余不进</td></tr>
+      <tr><td>广告费占比</td><td>≤10% 优先对标（自然流量型）；10–30% 正常；&gt;30% 只当上限参考</td></tr>
+      <tr><td>上架时间</td><td>≤14 天出单：重点看，但标清是否广告/促销推起来；15–60 天出单：正常新链接；&gt;60 天：按成熟链接看；&gt;1 年：只当天花板。默认观察窗 60 天，可改</td></tr>
+      <tr><td>跟卖最低/最高价</td><td>最低价=底线，最高价=上限，中位或 30 天均价=价格锚</td></tr>
+      <tr><td>退货取消率</td><td>&gt;30% 标“高退货”，<b>不删</b>；只要确有销量就保留——保留的理由是有销量，标签用来提示风险</td></tr>
+      <tr><td>发货模式</td><td>跨境 rFBS 与本土 FBO 分开；本土价先 ×0.85 再比</td></tr>
+      <tr><td>重量</td><td>≤500g 同赛道；&gt;500g 单列</td></tr>
+      <tr><td>评价/评分</td><td>只做竞争分层，不判同款：头部=评价≥500 或月销≥300；腰部=评价 20–499 且月销 30–299；新链接=上架≤60 天、月销≥30、评价&lt;20；评分&lt;4.5 且月销≥30 标“有需求但有痛点”</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">6</div><h3>判断能不能进场</h3></div>
+  <div class="body">
+    <p><span class="tag ai">AI</span>按三条尺判断，每条都要给数字：</p>
+    <ol>
+      <li><b>有没有对手：</b>同款活品至少 3 条（默认），价格带不能只有一条孤价；</li>
+      <li><b>前期能不能进：</b>我方保本价 ≤ 竞品腰部价；</li>
+      <li><b>长期有没有赚头：</b>空间倍数 = 竞品 30 天均价 ÷ 我方保本价；跨境 ≥1.2 可做、≥1.5 优先；本土先把竞品价 ×0.85，再要求原倍数 ≥1.4 / ≥1.8。</li>
+    </ol>
+    <p>结论只写三种：<span class="pill green">进</span>　<span class="pill blue">观望</span>　<span class="pill red">不进</span>，并附上代入的数字。</p>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">7</div><h3>两阶段定价与广告</h3></div>
+  <div class="body">
+    <div class="formula">
+      固定扣费合计 34.03%（佣金 12% + 俄进口增值税 18.03% + 国内税 1% + 收单 1% + GLS 电子服务费 2%）<br>
+      剩下来的比例：<b>0.6597</b><br><br>
+      <b>保本价</b> = 成本 ÷（0.6597 − 广告占比 a）<br>
+      <b>利润</b> = 售价 ×（0.6597 − a）− 成本<br>
+      <b>不亏广告上限</b> = 0.6597 − 成本 ÷ 售价
+    </div>
+    <p><span class="tag both">人机</span>把数据填进《Ozon 前期保本价速算》工具：采购价（含包装）、装袋克重、计划广告占比、对手 30 天均价、竞品广告占比。<br>
+    <span class="small">工具地址：https://4m7dyj373tffz.doubao.link/app/app_17mm6maxv85</span></p>
+    <div class="two">
+      <div class="callout">
+        <b class="t">前期：冲销量，但硬底线是不亏</b>
+        贴着竞品腰部价定价；广告可以高于 30%，甚至到 50%，只要利润不为负。推荐广告占比先取竞品中位数（没有数据先填 20% 占位），再看是否超过“不亏上限”。
+      </div>
+      <div class="callout ok">
+        <b class="t">长期：同价要能赚</b>
+        广告降到 ≤10% 后，同价利润必须为正，并满足空间倍数。否则这个价带长期站不住。
+      </div>
+    </div>
+    <h3>例：拿货 11 元、重 300g，10% 广告还能赚多少？</h3>
+    <p>GLS 运费 = 2.9 + 0.0247 × 300 = 10.31 元；成本 = 11 + 10.31 = 21.31 元。广告 10% 时，利润 = 售价 × 0.5597 − 21.31。</p>
+    <table>
+      <tr><th>竞品售价</th><th>10% 广告下利润</th><th>不亏广告上限</th></tr>
+      <tr><td>433₽（约 35 元）</td><td>−1.6 元</td><td>5.6%</td></tr>
+      <tr><td>505₽（约 41 元）</td><td>+1.7 元</td><td>14.2%</td></tr>
+      <tr><td>562₽（约 46 元）</td><td>+4.3 元</td><td>19.5%</td></tr>
+      <tr><td>766₽（约 62 元）</td><td>+13.7 元</td><td>31.9%</td></tr>
+      <tr><td>1447₽（约 118 元）</td><td>+44.7 元</td><td>47.9%</td></tr>
+    </table>
+    <p class="small">汇率按 2026-12-24 俄央行 1 元 = 12.2625₽；利润按工具口径，未计退货和损耗。头程已含在 GLS 运费里，采购价已含包装。</p>
+  </div>
+</div>
+
+<div class="stepbox">
+  <div class="head"><div class="no">8</div><h3>拿到四样输出</h3></div>
+  <div class="body">
+    <ol>
+      <li><b>关键词表</b>：词、中文、类型、命中率、有评同款数、结论；</li>
+      <li><b>竞品池</b>：SKU、链接、价格、月销、广告占比、跟卖最低/最高、上架时间、退货率、重量、发货模式、分层；</li>
+      <li><b>进场判断</b>：进 / 观望 / 不进 + 三条尺的数字；</li>
+      <li><b>定价表</b>：前期价、长期价、推荐广告占比、10% 广告下利润、保本价、空间倍数，每项带算式。</li>
+    </ol>
+  </div>
+</div>
+
+<h2>三、人机分工速查</h2>
+<table>
+  <tr><th>环节</th><th>谁做</th><th>为什么</th></tr>
+  <tr><td>给实拍图、规格、采购价、克重</td><td>人工</td><td>实物和成本只有你有</td></tr>
+  <tr><td>推荐第一波搜索词</td><td>AI 出稿 → 人工确认</td><td>AI 能快速列词，但需要你确认方向没跑偏；必须停下等你</td></tr>
+  <tr><td>搜索截图、框近似款</td><td>AI</td><td>批量看图、标注更快</td></tr>
+  <tr><td>确认外观同款</td><td>人工终审</td><td>同款只能看图片，AI 会看错</td></tr>
+  <tr><td>统计命中率</td><td>AI</td><td>重复计数交给机器</td></tr>
+  <tr><td>复看“拿不准的词”</td><td>人工</td><td>只处理边界情况，不用重看全部</td></tr>
+  <tr><td>抓竞品、读毛子 ERP 字段</td><td>AI（Ego Lite）</td><td>能直接读页面就不用人工抄；异常时交还人工</td></tr>
+  <tr><td>是否进场、定价、广告上限</td><td>人工拍板，AI 给算式</td><td>这是经营决策</td></tr>
+</table>
+
+<h2>四、开场话术（可复制给 AI）</h2>
+<pre class="prompt">按 bxo-ozon-product-research 这个 skill，帮我做一轮 Ozon 选品调研。
+产品：高筒雨鞋套（附实拍图、规格、克重、采购价）
+先做第一波搜索词，出表后停下来等我确认，不要直接往下搜。
+同款只认图片，AI 先截图框近似款，我再复核。
+竞品数据用 Ego Lite 里的毛子 ERP 插件读；如果插件异常，把浏览器交还给我。
+最后输出：关键词表、竞品池、进场判断、前期/长期价格与广告建议，全部带计算过程。</pre>
+
+<footer>
+说明：本指南与 skill「bxo-ozon-product-research」配套使用；阈值均为默认值，可按实际类目调整。汇率取俄罗斯央行每日牌价；工具《Ozon 前期保本价速算》按固定费率 34.03% 口径计算。
+</footer>
+
+</div>
+</body>
+</html>
